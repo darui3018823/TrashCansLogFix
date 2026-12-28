@@ -3,7 +3,7 @@
   "id": "trashcanslogfix",
   "version": "${version}",
   "name": "Trash Cans Log Fix",
-  "description": "Stops Trash Cans 1.1.3 from logging a serialization warning for every empty entry in an item trash can's history.",
+  "description": "Keeps 0-item inserts out of the Trash Cans 1.1.3 deleted items history, where they push out real items and flood the log with serialization warnings.",
   "authors": ["darui3018823"],
   "license": "MIT",
   "environment": "*",

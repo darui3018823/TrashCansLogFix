@@ -27,3 +27,7 @@ $env:JAVA_HOME = $env:JAVA25_HOME
 ```
 
 生成物は`build/libs/trash-cans-log-fix-26.3.0.1.jar`です。
+
+## ライセンス
+
+[BSD 2-Clause](LICENSE)

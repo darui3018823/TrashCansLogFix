@@ -3,7 +3,7 @@
   "id": "trashcanslogfix",
   "version": "${version}",
   "name": "Trash Cans Log Fix",
-  "description": "Keeps 0-item inserts out of the Trash Cans 1.1.3 deleted items history, where they push out real items and flood the log with serialization warnings.",
+  "description": "Small fixes for other mods. Trash Cans 1.1.3: keeps 0-item inserts out of the deleted items history. Jungdab's Turrets 1.0.3: treats phantoms, slimes and similar mobs as hostile.",
   "authors": ["darui3018823"],
   "license": "BSD-2-Clause",
   "environment": "*",
@@ -11,7 +11,10 @@
   "depends": {
     "fabricloader": ">=${loader_version}",
     "minecraft": "${minecraft_dependency}",
-    "java": ">=25",
-    "trashcans": "*"
+    "java": ">=25"
+  },
+  "suggests": {
+    "trashcans": "*",
+    "jdturrets": "*"
   }
 }

@@ -11,9 +11,19 @@ val buildNumber = property("build_number") as String
 // {MinecraftMajor}.{MinecraftMinor}.{MinecraftPatch}.{BuildNum}, padding a missing patch with 0.
 version = (minecraftVersion.split(".") + "0").take(3).joinToString(".") + ".$buildNumber"
 
+repositories {
+    exclusiveContent {
+        forRepository { maven("https://api.modrinth.com/maven") { name = "Modrinth" } }
+        filter { includeGroup("maven.modrinth") }
+    }
+}
+
 dependencies {
     minecraft("com.mojang:minecraft:$minecraftVersion")
     implementation("net.fabricmc:fabric-loader:$loaderVersion")
+    compileOnly("net.fabricmc.fabric-api:fabric-api:${property("fabric_api_version")}")
+    // Modrinth version id of TacZ Refabricated 0.8.6+fabric26.3.
+    compileOnly("maven.modrinth:tacz-refabricated-unofficial-port:${property("tacz_version")}")
 }
 
 tasks.processResources {

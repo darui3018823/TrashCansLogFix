@@ -2,5 +2,6 @@
   "required": true,
   "package": "com.daruks.trashcanslogfix.mixin",
   "compatibilityLevel": "JAVA_25",
-  "mixins": ["TrashCanBlockEntityMixin", "TurretTargetGoalMixin"]
+  "mixins": ["ModRecipeMixin", "TrashCanBlockEntityMixin", "TurretTargetGoalMixin"],
+  "client": ["client.GunModPluginMixin", "client.GunSmithTableScreenMixin"]
 }

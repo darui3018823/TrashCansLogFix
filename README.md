@@ -24,9 +24,18 @@ trashcans:item_trash_can_tile ...
 - ファントム、スライム、マグマキューブ、ガスト、シュルカー、ホグリン、エンダードラゴンを敵対モブとして扱う（元は友好モブ扱い）
 - タレットのアイテムを染料と一緒にクラフトすると、別の種類に変えられる（赤: スナイパー、青: ベーシック、緑: タンク）
 
+## TacZ Refabricated 0.8.6
+
+[TacZ Refabricated](https://modrinth.com/mod/tacz-refabricated-unofficial-port)の次の問題を直します。
+
+- 専用サーバーでは、ガンスミステーブルなどの作業台にレシピが何も出ない
+- 同じ原因で、JEIの読み込み時にTaCZのプラグインがエラーになる
+
+作業台のレシピがクライアントへ送られていないことが原因です。このModはFabric APIのレシピ同期を使って送ります。
+
 ## 導入
 
-サーバーの`mods`フォルダに入れます。どの修正もサーバー側で動くので、クライアントには不要です。
+サーバーの`mods`フォルダに入れます。TacZの修正を使う場合は、クライアントにも同じものを入れます。ほかの修正はサーバーだけで動きます。
 
 ## ビルド
 
@@ -35,7 +44,7 @@ $env:JAVA_HOME = $env:JAVA25_HOME
 ./gradlew.bat build
 ```
 
-生成物は`build/libs/trash-cans-log-fix-26.3.0.2.jar`です。
+生成物は`build/libs/trash-cans-log-fix-26.3.0.3.jar`です。
 
 ## ライセンス
 

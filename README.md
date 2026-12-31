@@ -33,6 +33,10 @@ trashcans:item_trash_can_tile ...
 
 作業台のレシピがクライアントへ送られていないことが原因です。このModはFabric APIのレシピ同期を使って送ります。
 
+[Traveler's Backpack](https://modrinth.com/mod/travelersbackpack) 11.4.8と一緒に使う場合は、見た目も直します。
+
+- バックパックを背負っていると、背中に表示される銃が埋まって貫通する。外側のポケットに斜めがけし、しゃがんだときもバックパックと一緒に傾ける（腰や胸に付ける銃はそのまま）
+
 ## 導入
 
 サーバーの`mods`フォルダに入れます。TacZの修正を使う場合は、クライアントにも同じものを入れます。ほかの修正はサーバーだけで動きます。
@@ -44,7 +48,7 @@ $env:JAVA_HOME = $env:JAVA25_HOME
 ./gradlew.bat build
 ```
 
-生成物は`build/libs/trash-cans-log-fix-26.3.0.3.jar`です。
+生成物は`build/libs/trash-cans-log-fix-26.3.0.4.jar`です。
 
 ## ライセンス
 

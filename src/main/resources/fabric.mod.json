@@ -3,7 +3,7 @@
   "id": "trashcanslogfix",
   "version": "${version}",
   "name": "Trash Cans Log Fix",
-  "description": "Small fixes for other mods. Trash Cans 1.1.3: keeps 0-item inserts out of the deleted items history. Jungdab's Turrets 1.0.3: treats phantoms, slimes and similar mobs as hostile. TacZ Refabricated 0.8.6: fills the gun smith tables on dedicated servers.",
+  "description": "Small fixes for other mods. Trash Cans 1.1.3: keeps 0-item inserts out of the deleted items history. Jungdab's Turrets 1.0.3: treats phantoms, slimes and similar mobs as hostile. TacZ Refabricated 0.8.6: fills the gun smith tables on dedicated servers, and straps guns to the outside of a worn Traveler's Backpack.",
   "authors": ["darui3018823"],
   "license": "BSD-2-Clause",
   "environment": "*",
@@ -17,6 +17,7 @@
     "trashcans": "*",
     "jdturrets": "*",
     "tacz": "*",
+    "travelersbackpack": "*",
     "fabric-api": "*"
   }
 }

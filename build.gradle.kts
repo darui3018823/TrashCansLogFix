@@ -24,6 +24,8 @@ dependencies {
     compileOnly("net.fabricmc.fabric-api:fabric-api:${property("fabric_api_version")}")
     // Modrinth version id of TacZ Refabricated 0.8.6+fabric26.3.
     compileOnly("maven.modrinth:tacz-refabricated-unofficial-port:${property("tacz_version")}")
+    // Modrinth version id of Traveler's Backpack 11.4.8 for Fabric 26.3.
+    compileOnly("maven.modrinth:travelersbackpack:${property("travelersbackpack_version")}")
 }
 
 tasks.processResources {

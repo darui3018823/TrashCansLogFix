@@ -30,6 +30,7 @@ trashcans:item_trash_can_tile ...
 
 - 専用サーバーでは、ガンスミステーブルなどの作業台にレシピが何も出ない
 - 同じ原因で、JEIの読み込み時にTaCZのプラグインがエラーになる
+- スコープ付きの銃から持ち替えると、画面に黒い四角が一瞬出る
 
 作業台のレシピがクライアントへ送られていないことが原因です。このModはFabric APIのレシピ同期を使って送ります。
 
@@ -53,7 +54,7 @@ $env:JAVA_HOME = $env:JAVA25_HOME
 ./gradlew.bat build
 ```
 
-生成物は`build/libs/trash-cans-log-fix-26.3.0.6.jar`です。
+生成物は`build/libs/trash-cans-log-fix-26.3.0.7.jar`です。
 
 ## ライセンス
 

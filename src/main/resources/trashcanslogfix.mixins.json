@@ -3,5 +3,5 @@
   "package": "com.daruks.trashcanslogfix.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": ["ModRecipeMixin", "TrashCanBlockEntityMixin", "TurretTargetGoalMixin"],
-  "client": ["client.GunModPluginMixin", "client.GunSmithTableScreenMixin", "client.HumanoidOffhandRenderMixin", "client.ItemInHandLayerMixin"]
+  "client": ["client.BackpackModelMixin", "client.GunModPluginMixin", "client.GunSmithTableScreenMixin", "client.HumanoidOffhandRenderMixin", "client.ItemInHandLayerMixin", "client.StackModelPartMixin"]
 }

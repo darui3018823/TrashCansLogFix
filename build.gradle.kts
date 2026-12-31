@@ -26,6 +26,8 @@ dependencies {
     compileOnly("maven.modrinth:tacz-refabricated-unofficial-port:${property("tacz_version")}")
     // Modrinth version id of Traveler's Backpack 11.4.8 for Fabric 26.3.
     compileOnly("maven.modrinth:travelersbackpack:${property("travelersbackpack_version")}")
+    // Modrinth version id of Forge Config API Port 26.3.1, which holds the types of the backpack's config.
+    compileOnly("maven.modrinth:ohNO6lps:${property("forge_config_api_port_version")}")
 }
 
 tasks.processResources {

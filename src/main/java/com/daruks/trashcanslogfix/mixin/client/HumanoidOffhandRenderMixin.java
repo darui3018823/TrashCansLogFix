@@ -4,7 +4,7 @@ import com.daruks.trashcanslogfix.client.BackpackHolster;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.Share;
-import com.llamalad7.mixinextras.sugar.ref.LocalBooleanRef;
+import com.llamalad7.mixinextras.sugar.ref.LocalIntRef;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.tacz.guns.client.renderer.other.HumanoidOffhandRender;
 import net.minecraft.client.model.geom.ModelPart;
@@ -26,9 +26,9 @@ public abstract class HumanoidOffhandRenderMixin {
 			require = 0
 	)
 	private static Vector3f trashcanslogfix$moveOntoBackpack(
-			Vector3f original, @Local(argsOnly = true) LivingEntity entity, @Share("strapped") LocalBooleanRef strapped) {
-		strapped.set(original != null && BackpackHolster.appliesTo(entity, original));
-		return strapped.get() ? BackpackHolster.position() : original;
+			Vector3f original, @Local(argsOnly = true) LivingEntity entity, @Share("layer") LocalIntRef layer) {
+		layer.set(original == null ? 0 : BackpackHolster.hotbarLayer(entity, original));
+		return layer.get() > 0 ? BackpackHolster.position(layer.get()) : original;
 	}
 
 	@ModifyExpressionValue(
@@ -36,8 +36,8 @@ public abstract class HumanoidOffhandRenderMixin {
 			at = @At(value = "INVOKE", target = "Lcom/tacz/guns/client/resource/pojo/display/gun/LayerGunShow;getRotate()Lorg/joml/Vector3f;"),
 			require = 0
 	)
-	private static Vector3f trashcanslogfix$layAcrossBackpack(Vector3f original, @Share("strapped") LocalBooleanRef strapped) {
-		return strapped.get() ? BackpackHolster.rotation(original) : original;
+	private static Vector3f trashcanslogfix$layAcrossBackpack(Vector3f original, @Share("layer") LocalIntRef layer) {
+		return layer.get() > 0 ? BackpackHolster.rotation(layer.get()) : original;
 	}
 
 	/** The backpack leans with the body when sneaking, so the gun has to as well. */
@@ -47,9 +47,9 @@ public abstract class HumanoidOffhandRenderMixin {
 			require = 0
 	)
 	private static void trashcanslogfix$followBody(
-			CallbackInfo ci, @Local(argsOnly = true) PoseStack poseStack, @Share("strapped") LocalBooleanRef strapped) {
+			CallbackInfo ci, @Local(argsOnly = true) PoseStack poseStack, @Share("layer") LocalIntRef layer) {
 		ModelPart body = BackpackHolster.body();
-		if (strapped.get() && body != null) {
+		if (layer.get() > 0 && body != null) {
 			body.translateAndRotate(poseStack);
 		}
 	}

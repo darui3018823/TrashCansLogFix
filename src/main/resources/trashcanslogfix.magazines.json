@@ -1,9 +1,31 @@
 {
+	"tacz:aa12": {
+		"reload_empty": [817, 1183],
+		"reload_tactical": [800, 1683]
+	},
+	"tacz:ai_awp": {
+		"reload_empty": [733, 1133],
+		"reload_tactical": [767, 1283]
+	},
 	"tacz:ak47": {
 		"reload_empty": [583, 817],
 		"reload_empty_xmag": [583, 900],
 		"reload_tactical": [483, 1067],
 		"reload_tactical_xmag": [650, 800]
+	},
+	"tacz:aug": {
+		"reload_empty": [1017, 1333],
+		"reload_tactical": [550, 1050]
+	},
+	"tacz:b93r": {
+		"reload_empty": [317, 550],
+		"reload_empty_xmag_1": [317, 550],
+		"reload_empty_xmag_2": [317, 550],
+		"reload_empty_xmag_3": [300, 567],
+		"reload_tactical": [333, 850],
+		"reload_tactical_xmag_1": [333, 850],
+		"reload_tactical_xmag_2": [333, 933],
+		"reload_tactical_xmag_3": [333, 933]
 	},
 	"tacz:cz75": {
 		"reload_empty": [350, 883],
@@ -21,9 +43,15 @@
 		"reload_tactical": [667, 767],
 		"reload_tactical_xmag": [667, 767]
 	},
+	"tacz:fn_evolys": {
+		"reload_empty": [1833, 2600],
+		"reload_empty_easter": [1833, 2600],
+		"reload_tactical": [1833, 2600],
+		"reload_tactical_easter": [1833, 2600]
+	},
 	"tacz:fn_fal": {
-		"reload_empty": [583, 1000],
-		"reload_empty_xmag": [1067, 1600],
+		"reload_empty": [583, 1133],
+		"reload_empty_xmag": [1067, 1733],
 		"reload_tactical": [1050, 1100],
 		"reload_tactical_xmag": [1150, 1200]
 	},
@@ -35,13 +63,13 @@
 		"reload_tactical": [1083, 1250],
 		"reload_tactical_xmag_1": [1117, 1317],
 		"reload_tactical_xmag_2": [533, 1117],
-		"reload_tactical_xmag_3": [600, 783]
+		"reload_tactical_xmag_3": [600, 1500]
 	},
 	"tacz:glock_17": {
 		"reload_empty": [150, 217],
 		"reload_empty_xmag": [350, 383],
 		"reload_tactical": [217, 250],
-		"reload_tactical_xmag": [0, 0]
+		"reload_tactical_xmag": [800, 950]
 	},
 	"tacz:hk416d": {
 		"reload_empty": [550, 933],
@@ -52,6 +80,12 @@
 		"reload_tactical_xmag_1": [867, 1067],
 		"reload_tactical_xmag_2": [900, 1067],
 		"reload_tactical_xmag_3": [767, 1517]
+	},
+	"tacz:hk_g3": {
+		"reload_empty": [1267, 1500],
+		"reload_empty_xmag": [1333, 1817],
+		"reload_tactical": [450, 1083],
+		"reload_tactical_xmag": [950, 1200]
 	},
 	"tacz:hk_mk23": {
 		"reload_empty": [333, 467],
@@ -70,11 +104,45 @@
 		"reload_tactical": [933, 1050],
 		"reload_tactical_xmag": [467, 1150]
 	},
+	"tacz:m107": {
+		"reload_empty": [1717, 2000],
+		"reload_empty_xmag": [1717, 2000],
+		"reload_tactical": [1600, 2433],
+		"reload_tactical_xmag": [1600, 2433]
+	},
+	"tacz:m16a1": {
+		"reload_empty": [417, 883],
+		"reload_tactical": [417, 883]
+	},
+	"tacz:m16a4": {
+		"reload_empty": [400, 883],
+		"reload_tactical": [400, 883]
+	},
+	"tacz:m1911": {
+		"reload_empty": [333, 750],
+		"reload_tactical": [500, 900]
+	},
+	"tacz:m249": {
+		"reload_empty": [3600, 4167],
+		"reload_tactical": [1583, 2183]
+	},
 	"tacz:m4a1": {
 		"reload_empty": [417, 750],
-		"reload_empty_xmag": [817, 1300],
+		"reload_empty_xmag": [817, 1250],
 		"reload_tactical": [1067, 1183],
-		"reload_tactical_xmag": [433, 917]
+		"reload_tactical_xmag": [433, 883]
+	},
+	"tacz:m700": {
+		"reload_empty": [1050, 1600],
+		"reload_tactical": [650, 1217]
+	},
+	"tacz:m95": {
+		"reload_empty": [1300, 2567],
+		"reload_tactical": [1583, 2267]
+	},
+	"tacz:m9a4": {
+		"reload_empty": [217, 567],
+		"reload_tactical": [817, 883]
 	},
 	"tacz:mk14": {
 		"reload_empty": [650, 900],
@@ -83,6 +151,10 @@
 	"tacz:p320": {
 		"reload_empty": [717, 850],
 		"reload_tactical": [717, 917]
+	},
+	"tacz:p90": {
+		"reload_empty": [367, 1033],
+		"reload_tactical": [450, 1117]
 	},
 	"tacz:qbz_191": {
 		"reload_empty": [417, 500],
@@ -97,6 +169,10 @@
 	"tacz:qbz_95": {
 		"reload_empty": [883, 1317],
 		"reload_tactical": [900, 950]
+	},
+	"tacz:rpk": {
+		"reload_empty": [667, 1483],
+		"reload_tactical": [900, 1533]
 	},
 	"tacz:scar_h": {
 		"reload_empty": [383, 800],
@@ -152,8 +228,22 @@
 		"reload_empty": [800, 950],
 		"reload_tactical": [883, 967]
 	},
+	"tacz:ump45": {
+		"reload_empty": [183, 800],
+		"reload_tactical": [167, 1000]
+	},
 	"tacz:uzi": {
 		"reload_empty": [400, 917],
 		"reload_tactical": [717, 883]
+	},
+	"tacz:vector45": {
+		"reload_empty": [567, 950],
+		"reload_empty_xmag_1": [567, 1117],
+		"reload_empty_xmag_2": [833, 1517],
+		"reload_empty_xmag_23": [833, 1517],
+		"reload_tactical": [867, 1250],
+		"reload_tactical_xmag_1": [867, 1367],
+		"reload_tactical_xmag_2": [900, 1350],
+		"reload_tactical_xmag_23": [900, 1350]
 	}
 }

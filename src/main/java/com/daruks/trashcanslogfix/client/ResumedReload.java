@@ -4,6 +4,7 @@ import com.daruks.trashcanslogfix.DroppedMagazine;
 import com.tacz.guns.api.client.animation.AnimationChannelContent;
 import com.tacz.guns.api.client.animation.ObjectAnimation;
 import com.tacz.guns.api.client.animation.ObjectAnimationChannel;
+import com.tacz.guns.api.item.IGun;
 import java.util.Arrays;
 import java.util.List;
 import net.minecraft.world.item.ItemStack;
@@ -11,6 +12,10 @@ import net.minecraft.world.item.ItemStack;
 /** The gun whose reload animation is being started with its magazine already out. */
 public final class ResumedReload {
 	private static final String OLD_MAGAZINE = "additional_magazine";
+	/** This one animation puts the new magazine on the bone that otherwise holds the old one. */
+	private static final String SWAPPED_GUN = "tacz:glock_17";
+	private static final String SWAPPED_ANIMATION = "reload_tactical_xmag";
+	private static final String SWAPPED_OLD_MAGAZINE = "mag_and_bullet";
 	private static final float FAR_AWAY = 1000;
 	private static ItemStack gun;
 
@@ -40,7 +45,9 @@ public final class ResumedReload {
 
 	/** The old magazine is gone, so the hand must not still be holding it. */
 	private static void hideOldMagazine(ObjectAnimation animation) {
-		List<ObjectAnimationChannel> channels = animation.getChannels().get(OLD_MAGAZINE);
+		boolean swapped = SWAPPED_ANIMATION.equals(animation.name)
+			&& gun.getItem() instanceof IGun item && SWAPPED_GUN.equals(item.getGunId(gun).toString());
+		List<ObjectAnimationChannel> channels = animation.getChannels().get(swapped ? SWAPPED_OLD_MAGAZINE : OLD_MAGAZINE);
 		if (channels == null) {
 			return;
 		}

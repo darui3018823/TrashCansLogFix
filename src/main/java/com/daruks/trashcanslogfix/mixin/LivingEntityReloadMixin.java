@@ -35,10 +35,9 @@ public abstract class LivingEntityReloadMixin {
 		if (!DroppedMagazine.isDropped(stack) || !(stack.getItem() instanceof AbstractGunItem gun)) {
 			return;
 		}
-		boolean empty = data.reloadStateType == ReloadState.StateType.EMPTY_RELOAD_FEEDING;
 		TimelessAPI.getCommonGunIndex(gun.getGunId(stack)).ifPresent(index -> {
 			int level = AttachmentDataUtils.getMagExtendLevel(stack, index.getGunData());
-			DroppedMagazine.Timing timing = DroppedMagazine.timing(stack, DroppedMagazine.animation(empty, level));
+			DroppedMagazine.Timing timing = DroppedMagazine.timing(stack, level);
 			if (timing != null) {
 				data.reloadTimestamp -= timing.resumeMs();
 			}

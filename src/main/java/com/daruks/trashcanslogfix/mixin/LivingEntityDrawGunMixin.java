@@ -32,8 +32,7 @@ public abstract class LivingEntityDrawGunMixin {
 	@Inject(method = "draw", at = @At("HEAD"), require = 0)
 	private void trashcanslogfix$keepMagazineOut(Supplier<ItemStack> next, CallbackInfo ci) {
 		ReloadState.StateType state = data.reloadStateType;
-		boolean empty = state == ReloadState.StateType.EMPTY_RELOAD_FEEDING;
-		if (!empty && state != ReloadState.StateType.TACTICAL_RELOAD_FEEDING) {
+		if (state != ReloadState.StateType.EMPTY_RELOAD_FEEDING && state != ReloadState.StateType.TACTICAL_RELOAD_FEEDING) {
 			return;
 		}
 		if (data.reloadTimestamp == -1 || data.currentGunItem == null || !(shooter instanceof Player player)) {
@@ -45,7 +44,7 @@ public abstract class LivingEntityDrawGunMixin {
 		}
 		TimelessAPI.getCommonGunIndex(gun.getGunId(stack)).ifPresent(index -> {
 			int level = AttachmentDataUtils.getMagExtendLevel(stack, index.getGunData());
-			DroppedMagazine.Timing timing = DroppedMagazine.timing(stack, DroppedMagazine.animation(empty, level));
+			DroppedMagazine.Timing timing = DroppedMagazine.timing(stack, level);
 			if (timing != null && System.currentTimeMillis() - data.reloadTimestamp >= timing.droppedMs()) {
 				DroppedMagazine.drop(player, stack, gun);
 			}

@@ -11,6 +11,7 @@ import net.minecraft.world.item.ItemStack;
 /** The gun whose reload animation is being started with its magazine already out. */
 public final class ResumedReload {
 	private static final String OLD_MAGAZINE = "additional_magazine";
+	private static final float FAR_AWAY = 1000;
 	private static ItemStack gun;
 
 	private ResumedReload() {
@@ -43,16 +44,24 @@ public final class ResumedReload {
 		if (channels == null) {
 			return;
 		}
+		boolean scaled = channels.stream().anyMatch(channel -> channel.type == ObjectAnimationChannel.ChannelType.SCALE);
 		for (ObjectAnimationChannel channel : channels) {
-			if (channel.type == ObjectAnimationChannel.ChannelType.SCALE) {
-				// The content is shared with the other runs of this animation: change a copy.
-				channel.content = new AnimationChannelContent(channel.content);
-				for (float[] value : channel.content.values) {
-					Arrays.fill(value, 0);
-				}
-				channel.interpolator = channel.interpolator.clone();
-				channel.interpolator.compile(channel.content);
+			// Some animations never scale the old magazine: move it out of sight instead.
+			if (scaled && channel.type == ObjectAnimationChannel.ChannelType.SCALE) {
+				fill(channel, 0);
+			} else if (!scaled && channel.type == ObjectAnimationChannel.ChannelType.TRANSLATION) {
+				fill(channel, FAR_AWAY);
 			}
 		}
+	}
+
+	private static void fill(ObjectAnimationChannel channel, float number) {
+		// The content is shared with the other runs of this animation: change a copy.
+		channel.content = new AnimationChannelContent(channel.content);
+		for (float[] value : channel.content.values) {
+			Arrays.fill(value, number);
+		}
+		channel.interpolator = channel.interpolator.clone();
+		channel.interpolator.compile(channel.content);
 	}
 }

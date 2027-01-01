@@ -35,6 +35,11 @@ trashcans:item_trash_can_tile ...
 
 作業台のレシピがクライアントへ送られていないことが原因です。このModはFabric APIのレシピ同期を使って送ります。
 
+次の動きも加えます（今はSCAR-Lだけ）。
+
+- リロードで古いマガジンを外した後に持ち替えると、マガジンが外れたままになる。残っていた弾は手持ちに戻り、薬室の1発だけ撃てる。次のリロードは、新しいマガジンを入れるところから始まる
+- 途中からの再生にはクライアントにもこのModが必要。構えている間の銃の見た目は変わらない
+
 [Traveler's Backpack](https://modrinth.com/mod/travelersbackpack) 11.4.8と一緒に使う場合は、見た目も直します。
 
 - バックパックを背負っていると、背中に表示される銃が埋まって貫通する。外側のポケットに斜めがけし、しゃがんだときもバックパックと一緒に傾ける（腰や胸に付ける銃はそのまま）
@@ -55,7 +60,7 @@ $env:JAVA_HOME = $env:JAVA25_HOME
 ./gradlew.bat build
 ```
 
-生成物は`build/libs/trash-cans-log-fix-26.3.0.8.jar`です。
+生成物は`build/libs/trash-cans-log-fix-26.3.0.9.jar`です。
 
 ## ライセンス
 

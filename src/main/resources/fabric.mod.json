@@ -3,7 +3,7 @@
   "id": "trashcanslogfix",
   "version": "${version}",
   "name": "Trash Cans Log Fix",
-  "description": "Small fixes for other mods. Trash Cans 1.1.3: keeps 0-item inserts out of the deleted items history. Jungdab's Turrets 1.0.3: treats phantoms, slimes and similar mobs as hostile. TacZ Refabricated 0.8.6: fills the gun smith tables on dedicated servers, straps guns to the outside of a worn Traveler's Backpack, hides the black square that flashes when a scoped gun is put away, and shows the face on shooting targets instead of the back of the head. Baritone: lets the game exit without waiting for its threads.",
+  "description": "Small fixes for other mods. Trash Cans 1.1.3: keeps 0-item inserts out of the deleted items history. Jungdab's Turrets 1.0.3: treats phantoms, slimes and similar mobs as hostile. TacZ Refabricated 0.8.6: fills the gun smith tables on dedicated servers, straps guns to the outside of a worn Traveler's Backpack, hides the black square that flashes when a scoped gun is put away, and shows the face on shooting targets instead of the back of the head. Also lets a SCAR-L reload resume after its magazine was dropped, and varies how the AK-47 is charged. Baritone: lets the game exit without waiting for its threads.",
   "authors": ["darui3018823"],
   "license": "BSD-2-Clause",
   "environment": "*",

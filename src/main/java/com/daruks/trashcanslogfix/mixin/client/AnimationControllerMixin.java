@@ -1,5 +1,6 @@
 package com.daruks.trashcanslogfix.mixin.client;
 
+import com.daruks.trashcanslogfix.client.RandomCocking;
 import com.daruks.trashcanslogfix.client.ResumedReload;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -18,6 +19,7 @@ public abstract class AnimationControllerMixin {
 		require = 0
 	)
 	private void trashcanslogfix$startPartway(ObjectAnimationRunner runner, long progressNs, Operation<Void> original) {
+		RandomCocking.apply(runner.getAnimation());
 		original.call(runner, ResumedReload.startNs(runner.getAnimation(), progressNs));
 	}
 }
